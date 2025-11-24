@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecionando para a loja do seu sistema</title>
+
+  <script>
+    window.onload = function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      // Android
+      if (/android/i.test(ua)) {
+        window.location.href = "https://play.google.com/store/apps/details?id=com.lacunasoftware.webpki&hl=pt_BR";
+        return;
+      }
+
+      // IOS
+      if (/iPad|iPhone|iPod/.test(ua) ||
+          (navigator.userAgent.includes("Mac") && "ontouchend" in document)) {
+        window.location.href = "https://apps.apple.com/br/app/web-pki/id1390701957";
+        return;
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #490A14;
+      color: #F37559;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  Redirecionando para a loja do seu sistema
+</body>
+</html>
